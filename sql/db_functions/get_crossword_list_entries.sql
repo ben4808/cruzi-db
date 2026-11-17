@@ -66,7 +66,7 @@ BEGIN
                                   'Partial', 'Formulaic'
                               )
                               AND e.familiarity_bucket IN (
-                                  'Ubiquitous', 'Active', 'Literal', 'Common Name',
+                                  'Ubiquitous', 'Active', 'Literal',
                                   'Regionalism', 'General Knowledge', 'Inferred'
                               )
                           )
