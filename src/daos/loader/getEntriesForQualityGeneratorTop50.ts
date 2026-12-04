@@ -5,16 +5,18 @@ export interface EntryForQualityGenerator {
   lang: string;
   displayText: string;
   unityBucket: string;
-  familiarityBucket: string;
+  familiarityBucket: string | null;
 }
 
 const getEntriesForQualityGeneratorTop50 = async (
   limit: number,
   pattern?: string,
+  lang: string = "en",
 ): Promise<EntryForQualityGenerator[]> => {
   const results = await sqlQuery(true, "get_entries_for_quality_generator_top_50", [
     { name: "p_limit", value: limit },
     { name: "p_pattern", value: pattern ?? null },
+    { name: "p_lang", value: lang },
   ]);
 
   return results.map((row) => ({

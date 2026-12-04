@@ -57,6 +57,7 @@ BEGIN
                   p_exclude_items = 'ExcludeNotAThing'
                   OR (
                       e.familiarity_bucket IS DISTINCT FROM 'Obscure'
+                      AND e.familiarity_bucket IS DISTINCT FROM 'Dialectical'
                       AND (
                           p_exclude_items = 'ExcludeNotGettable'
                           OR (

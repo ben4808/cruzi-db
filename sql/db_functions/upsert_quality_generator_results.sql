@@ -5,6 +5,7 @@ BEGIN
   SET
     quality_bucket = NULLIF(trim(elem->>'quality_bucket'), ''),
     quality_score = (elem->>'quality_score')::int,
+    crossword_bucket = NULLIF(trim(elem->>'crossword_bucket'), ''),
     reviewed_status = COALESCE(NULLIF(trim(elem->>'reviewed_status'), ''), '1234')
   FROM jsonb_array_elements(entries_data) AS elem
   WHERE e."entry" = elem->>'entry'

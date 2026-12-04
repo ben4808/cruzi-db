@@ -77,8 +77,9 @@ BEGIN
                 WHEN 'Inferred' THEN 6
                 WHEN 'Niche' THEN 7
                 WHEN 'Obscure' THEN 8
-                WHEN 'Nonsense' THEN 9
-                ELSE 10
+                WHEN 'Dialectical' THEN 9
+                WHEN 'Nonsense' THEN 10
+                ELSE 11
             END,
             CASE NULLIF(btrim(s.quality_bucket), '')
                 WHEN 'Idiomatic' THEN 1
@@ -117,6 +118,7 @@ BEGIN
                 WHEN 'Inferred' THEN 25
                 WHEN 'Niche' THEN 20
                 WHEN 'Obscure' THEN 15
+                WHEN 'Dialectical' THEN 15
                 WHEN 'Nonsense' THEN 0
                 ELSE NULL
             END,

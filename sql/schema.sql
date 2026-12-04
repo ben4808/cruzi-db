@@ -218,6 +218,7 @@ create table clue (
   sense_id text references sense(id) on delete set null, -- optional, if linked to a specific sense
   custom_clue text,
   custom_display_text text,
+  custom_translation text,
   match_attempted boolean not null default false
 );
 

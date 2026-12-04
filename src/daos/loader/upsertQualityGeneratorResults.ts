@@ -4,7 +4,8 @@ export interface QualityGeneratorResult {
   entry: string;
   lang: string;
   qualityBucket: string;
-  qualityScore: number;
+  qualityScore: number | null;
+  crosswordBucket?: string | null;
   reviewedStatus?: string;
   flags?: string[];
 }
@@ -21,6 +22,7 @@ const upsertQualityGeneratorResults = async (
     lang: e.lang,
     quality_bucket: e.qualityBucket,
     quality_score: e.qualityScore,
+    crossword_bucket: e.crosswordBucket ?? "",
     reviewed_status: e.reviewedStatus ?? "1234",
     flags: e.flags ?? [],
   }));

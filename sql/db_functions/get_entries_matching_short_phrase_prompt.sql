@@ -12,7 +12,7 @@ AS $$
 DECLARE
     v_base_key text;
 BEGIN
-    v_base_key := normalize_display_text_to_entry_key(p_base_letters);
+    v_base_key := normalize_display_text_to_entry_key(p_base_letters, p_lang);
 
     RETURN QUERY
     SELECT DISTINCT COALESCE(NULLIF(trim(e.display_text), ''), e.entry) AS display_text

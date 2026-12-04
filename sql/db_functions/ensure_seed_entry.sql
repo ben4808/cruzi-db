@@ -8,10 +8,14 @@ LANGUAGE plpgsql
 AS $$
 DECLARE
     v_lang text := COALESCE(NULLIF(trim(p_lang), ''), 'en');
-    v_entry text := upper(trim(p_entry));
+    v_entry text := normalize_display_text_to_entry_key(trim(p_entry), v_lang);
     v_inserted integer;
 BEGIN
-    IF COALESCE(v_entry, '') !~ '^[A-Z]+$' THEN
+    IF v_lang = 'es' THEN
+        IF COALESCE(v_entry, '') !~ '^[A-ZÁÉÍÓÚÜÑ]+$' THEN
+            RAISE EXCEPTION 'seed entry must be letters';
+        END IF;
+    ELSIF COALESCE(v_entry, '') !~ '^[A-Z]+$' THEN
         RAISE EXCEPTION 'seed entry must be letters';
     END IF;
     IF p_display_text IS NULL OR btrim(p_display_text) = '' THEN
@@ -25,7 +29,7 @@ BEGIN
         WHERE e.lang = v_lang
           AND (
             e."entry" = v_entry
-            OR normalize_display_text_to_entry_key(e."entry") = v_entry
+            OR normalize_display_text_to_entry_key(e."entry", v_lang) = v_entry
           )
     ) THEN
         RETURN false;

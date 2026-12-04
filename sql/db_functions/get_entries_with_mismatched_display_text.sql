@@ -15,7 +15,7 @@ BEGIN
     FROM "entry" e
     WHERE e.display_text IS NOT NULL
       AND TRIM(e.display_text) <> ''
-      AND normalize_display_text_to_entry_key(e.display_text) <> e."entry"
+      AND normalize_display_text_to_entry_key(e.display_text, e.lang) <> e."entry"
     ORDER BY e."entry", e.lang
     LIMIT p_limit;
 END;

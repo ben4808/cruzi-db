@@ -84,6 +84,7 @@ const populateCollectionBatch = async (clueIds: string[], userId?: string): Prom
                 : undefined,
             customClue: raw.custom_clue,
             customDisplayText: raw.custom_display_text,
+            customTranslation: raw.custom_translation ?? undefined,
             progressData: raw.progress_data ? mapClueProgressData(raw.progress_data) : undefined,
         } as Clue;
     });

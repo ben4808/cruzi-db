@@ -16,7 +16,7 @@ BEGIN
       AND COALESCE(gc.times_used, 0) <= 1
       AND (
             gc."entry" = upper(trim(p_entry))
-            OR normalize_display_text_to_entry_key(gc."entry") = upper(trim(p_entry))
+            OR normalize_display_text_to_entry_key(gc."entry", p_lang) = upper(trim(p_entry))
       );
 
     GET DIAGNOSTICS v_deleted = ROW_COUNT;

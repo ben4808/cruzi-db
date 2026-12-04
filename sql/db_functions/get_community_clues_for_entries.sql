@@ -37,7 +37,7 @@ BEGIN
       ON cc.lang = p_lang
      AND (
           cc."entry" = requested.entry
-          OR normalize_display_text_to_entry_key(cc."entry") = requested.entry
+          OR normalize_display_text_to_entry_key(cc."entry", p_lang) = requested.entry
      )
     WHERE COALESCE(trim(cc.clue), '') <> ''
     ORDER BY requested.entry, cc.times_used DESC, cc.id;

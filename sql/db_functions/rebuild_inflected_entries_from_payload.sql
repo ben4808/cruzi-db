@@ -29,7 +29,8 @@ BEGIN
     FROM (
         SELECT
             normalize_display_text_to_entry_key(
-                COALESCE(elem->>'base_form', elem->>'baseForm')
+                COALESCE(elem->>'base_form', elem->>'baseForm'),
+                elem->>'lang'
             ) AS base_entry,
             elem->>'entry' AS inflected_entry,
             elem->>'lang' AS lang,
@@ -39,16 +40,18 @@ BEGIN
             0 AS sort_ord
         FROM jsonb_array_elements(entries_data) AS elem
         WHERE normalize_display_text_to_entry_key(
-                COALESCE(elem->>'base_form', elem->>'baseForm')
+                COALESCE(elem->>'base_form', elem->>'baseForm'),
+                elem->>'lang'
               ) <> ''
           AND normalize_display_text_to_entry_key(
-                COALESCE(elem->>'base_form', elem->>'baseForm')
+                COALESCE(elem->>'base_form', elem->>'baseForm'),
+                elem->>'lang'
               ) IS DISTINCT FROM elem->>'entry'
 
         UNION ALL
 
         SELECT
-            normalize_display_text_to_entry_key(esc.secondary_base_form) AS base_entry,
+            normalize_display_text_to_entry_key(esc.secondary_base_form, esc.lang) AS base_entry,
             elem->>'entry' AS inflected_entry,
             elem->>'lang' AS lang,
             NULLIF(trim(esc.secondary_display), '') AS display_text,
@@ -59,8 +62,8 @@ BEGIN
         INNER JOIN entry_secondary_class esc
           ON esc."entry" = elem->>'entry'
          AND esc.lang = elem->>'lang'
-        WHERE normalize_display_text_to_entry_key(esc.secondary_base_form) <> ''
-          AND normalize_display_text_to_entry_key(esc.secondary_base_form)
+        WHERE normalize_display_text_to_entry_key(esc.secondary_base_form, esc.lang) <> ''
+          AND normalize_display_text_to_entry_key(esc.secondary_base_form, esc.lang)
             IS DISTINCT FROM elem->>'entry'
     ) AS rows
     WHERE COALESCE(rows.base_entry, '') <> ''

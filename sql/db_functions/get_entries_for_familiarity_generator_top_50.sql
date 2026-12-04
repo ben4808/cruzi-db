@@ -1,4 +1,7 @@
-CREATE OR REPLACE FUNCTION get_entries_for_familiarity_generator_top_50(p_limit integer)
+CREATE OR REPLACE FUNCTION get_entries_for_familiarity_generator_top_50(
+    p_limit integer,
+    p_lang text DEFAULT 'en'
+)
 RETURNS TABLE (
     entry text,
     lang text,
@@ -37,11 +40,12 @@ BEGIN
         ) AS secondary_classes
     FROM "entry" e
     WHERE e.reviewed_status = '12'
+      AND e.lang = COALESCE(NULLIF(trim(p_lang), ''), 'en')
       AND e.display_text IS NOT NULL
       AND TRIM(e.display_text) <> ''
       AND e.classification IS DISTINCT FROM 'Nonsense'
       AND e.unity_bucket IS DISTINCT FROM 'Nonsense'
-      AND e.length = 7
+      --AND e.length = 7
     ORDER BY random()
     LIMIT p_limit;
 END;

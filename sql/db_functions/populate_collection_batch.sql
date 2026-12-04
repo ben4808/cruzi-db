@@ -21,6 +21,7 @@ BEGIN
             c.sense_id,
             c.custom_clue,
             c.custom_display_text,
+            c.custom_translation,
             s.id as sense_id_full,
             s.part_of_speech,
             s.frequency,
@@ -66,6 +67,7 @@ BEGIN
             'sense_id', cd.sense_id,
             'custom_clue', cd.custom_clue,
             'custom_display_text', cd.custom_display_text,
+            'custom_translation', cd.custom_translation,
             'sense', CASE
                 WHEN cd.sense_id IS NOT NULL THEN
                     jsonb_build_object(

@@ -58,6 +58,7 @@ BEGIN
             WHEN 'Variant' THEN 20
             WHEN 'Partial Phrase' THEN 20
             WHEN 'Obscure' THEN 15
+            WHEN 'Dialectical' THEN 15
             WHEN 'Nonsense' THEN 0
             ELSE NULL
         END,

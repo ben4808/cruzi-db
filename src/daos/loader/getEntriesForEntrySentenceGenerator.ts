@@ -8,9 +8,11 @@ export interface EntryForEntrySentenceGenerator {
 
 const getEntriesForEntrySentenceGenerator = async (
   limit: number,
+  lang: string = "en",
 ): Promise<EntryForEntrySentenceGenerator[]> => {
   const results = await sqlQuery(true, "get_entries_for_entry_sentence_generator", [
     { name: "p_limit", value: limit },
+    { name: "p_lang", value: lang },
   ]);
 
   return results.map((row) => ({

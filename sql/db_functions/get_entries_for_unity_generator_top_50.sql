@@ -1,4 +1,7 @@
-CREATE OR REPLACE FUNCTION get_entries_for_unity_generator_top_50(p_limit integer)
+CREATE OR REPLACE FUNCTION get_entries_for_unity_generator_top_50(
+    p_limit integer,
+    p_lang text DEFAULT 'en'
+)
 RETURNS TABLE (
     entry text,
     lang text,
@@ -32,6 +35,7 @@ BEGIN
         ) AS secondary_classes
     FROM "entry" e
     WHERE e.reviewed_status = '1'
+      AND e.lang = COALESCE(NULLIF(trim(p_lang), ''), 'en')
       AND e.display_text IS NOT NULL
       AND e.classification <> 'Nonsense'
       AND TRIM(e.display_text) <> ''

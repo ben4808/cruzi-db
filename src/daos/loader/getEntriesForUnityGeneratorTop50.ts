@@ -33,9 +33,11 @@ function parseSecondaryClasses(raw: unknown): UnityGeneratorSecondaryClass[] {
 
 const getEntriesForUnityGeneratorTop50 = async (
   limit: number,
+  lang: string = "en",
 ): Promise<EntryForUnityGenerator[]> => {
   const results = await sqlQuery(true, "get_entries_for_unity_generator_top_50", [
     { name: "p_limit", value: limit },
+    { name: "p_lang", value: lang },
   ]);
 
   return results.map((row) => ({

@@ -43,7 +43,7 @@ BEGIN
           ON e.lang = p_lang
          AND (
               e."entry" = requested.entry
-              OR normalize_display_text_to_entry_key(e."entry") = requested.entry
+              OR normalize_display_text_to_entry_key(e."entry", p_lang) = requested.entry
          )
         ORDER BY
             requested.entry,

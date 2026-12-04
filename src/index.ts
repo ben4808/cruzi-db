@@ -58,6 +58,7 @@ export {
   default as addEntrySentences,
   EntrySentenceInput,
 } from './daos/loader/addEntrySentences';
+export { default as createEnglishUbiquitous35Collection } from './daos/loader/createEnglishUbiquitous35Collection';
 export {
   default as upsertEntryParserResults,
   EntryParserResult,
@@ -99,6 +100,15 @@ export {
   default as upsertQualityGeneratorResults,
   QualityGeneratorResult,
 } from './daos/loader/upsertQualityGeneratorResults';
+export {
+  default as getRandomImproverEntries,
+  RandomImproverEntry,
+  ImproverSecondaryClass,
+} from './daos/loader/getRandomImproverEntries';
+export {
+  default as getEntryReviewFlags,
+  EntryReviewFlag,
+} from './daos/loader/getEntryReviewFlags';
 export { default as getEntriesWithMismatchedDisplayText, EntryWithMismatchedDisplayText } from './daos/loader/getEntriesWithMismatchedDisplayText';
 export { default as resetEntryDisplayFields } from './daos/loader/resetEntryDisplayFields';
 export { addPhraseGeneratorQueueEntries, PhraseGeneratorQueueItem } from './daos/loader/addPhraseGeneratorQueueEntries';

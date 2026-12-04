@@ -21,29 +21,29 @@ BEGIN
       AND COALESCE((elem->>'has_results')::boolean, false);
 
     CREATE TEMP TABLE tmp_inflection_forms ON COMMIT DROP AS
-    SELECT DISTINCT ON (i.item_entry, i.item_lang, normalize_display_text_to_entry_key(form->>'display_text'))
+    SELECT DISTINCT ON (i.item_entry, i.item_lang, normalize_display_text_to_entry_key(form->>'display_text', i.item_lang))
         i.item_entry,
         i.item_lang,
-        normalize_display_text_to_entry_key(form->>'display_text') AS form_entry,
+        normalize_display_text_to_entry_key(form->>'display_text', i.item_lang) AS form_entry,
         NULLIF(btrim(form->>'display_text'), '') AS display_text,
         NULLIF(btrim(form->>'inflected_type'), '') AS inflected_type
     FROM tmp_inflection_items i
     CROSS JOIN LATERAL jsonb_array_elements(i.inflections) AS form
-    WHERE normalize_display_text_to_entry_key(form->>'display_text') <> ''
-      AND normalize_display_text_to_entry_key(form->>'display_text') <> i.item_entry
-    ORDER BY i.item_entry, i.item_lang, normalize_display_text_to_entry_key(form->>'display_text');
+    WHERE normalize_display_text_to_entry_key(form->>'display_text', i.item_lang) <> ''
+      AND normalize_display_text_to_entry_key(form->>'display_text', i.item_lang) <> i.item_entry
+    ORDER BY i.item_entry, i.item_lang, normalize_display_text_to_entry_key(form->>'display_text', i.item_lang);
 
     CREATE TEMP TABLE tmp_base_forms ON COMMIT DROP AS
-    SELECT DISTINCT ON (i.item_entry, i.item_lang, normalize_display_text_to_entry_key(base_text))
+    SELECT DISTINCT ON (i.item_entry, i.item_lang, normalize_display_text_to_entry_key(base_text, i.item_lang))
         i.item_entry,
         i.item_lang,
-        normalize_display_text_to_entry_key(base_text) AS base_entry,
+        normalize_display_text_to_entry_key(base_text, i.item_lang) AS base_entry,
         NULLIF(btrim(base_text), '') AS display_text
     FROM tmp_inflection_items i
     CROSS JOIN LATERAL jsonb_array_elements_text(i.base_forms) AS base_text
-    WHERE normalize_display_text_to_entry_key(base_text) <> ''
-      AND normalize_display_text_to_entry_key(base_text) <> i.item_entry
-    ORDER BY i.item_entry, i.item_lang, normalize_display_text_to_entry_key(base_text);
+    WHERE normalize_display_text_to_entry_key(base_text, i.item_lang) <> ''
+      AND normalize_display_text_to_entry_key(base_text, i.item_lang) <> i.item_entry
+    ORDER BY i.item_entry, i.item_lang, normalize_display_text_to_entry_key(base_text, i.item_lang);
 
     DELETE FROM inflected_entry ie
     USING tmp_inflection_items i

@@ -13,7 +13,7 @@ DECLARE
     v_base_key text;
     v_base_word text;
 BEGIN
-    v_base_key := normalize_display_text_to_entry_key(p_base_word);
+    v_base_key := normalize_display_text_to_entry_key(p_base_word, p_lang);
     v_base_word := lower(trim(p_base_word));
 
     RETURN QUERY

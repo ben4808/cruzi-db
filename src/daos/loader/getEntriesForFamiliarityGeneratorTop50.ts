@@ -39,9 +39,11 @@ function parseSecondaryClasses(raw: unknown): FamiliarityGeneratorSecondaryClass
 
 const getEntriesForFamiliarityGeneratorTop50 = async (
   limit: number,
+  lang: string = "en",
 ): Promise<EntryForFamiliarityGenerator[]> => {
   const results = await sqlQuery(true, "get_entries_for_familiarity_generator_top_50", [
     { name: "p_limit", value: limit },
+    { name: "p_lang", value: lang },
   ]);
 
   return results.map((row) => ({

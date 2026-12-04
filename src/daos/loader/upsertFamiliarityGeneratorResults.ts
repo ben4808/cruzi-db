@@ -21,8 +21,8 @@ export interface FamiliarityGeneratorSecondaryClassUpdate extends FamiliarityGen
 export interface FamiliarityGeneratorResult {
   entry: string;
   lang: string;
-  familiarityBucket: string;
-  familiarityScore: number;
+  familiarityBucket: string | null;
+  familiarityScore: number | null;
   reviewedStatus?: string;
   unityBucket?: string;
   unityScore?: number;
